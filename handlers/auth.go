@@ -1,10 +1,10 @@
 package handlers
 
 import (
+	"github.com/gin-gonic/gin"
 	"quiz/config"
 	"quiz/models"
-
-	"github.com/gin-gonic/gin"
+	"quiz/utils"
 )
 
 func Register(c *gin.Context) {
@@ -32,5 +32,9 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	c.JSON(200, user)
+	token, _ := utils.GenerateToken(user.ID)
+
+	c.JSON(200, gin.H{
+		"token": token,
+	})
 }
