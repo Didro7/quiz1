@@ -10,11 +10,11 @@ import (
 var DB *gorm.DB
 
 func ConnectDB() {
-	dsn := "host=localhost user=postgres password=1234 dbname=quizdb port=5432 sslmode=disable"
+	dsn := "host=localhost user=postgres password=1234 dbname=quizdatabase port=5432 sslmode=disable"
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
-		log.Fatal("DB connection failed")
+		log.Fatal("Database connection failed")
 	}
 
 	DB = db

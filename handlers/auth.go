@@ -9,11 +9,7 @@ import (
 
 func Register(c *gin.Context) {
 	var user models.User
-
-	if err := c.ShouldBindJSON(&user); err != nil {
-		c.JSON(400, gin.H{"error": err.Error()})
-		return
-	}
+	c.ShouldBindJSON(&user)
 
 	config.DB.Create(&user)
 	c.JSON(200, user)
@@ -28,13 +24,11 @@ func Login(c *gin.Context) {
 	config.DB.Where("username = ? AND password = ?", input.Username, input.Password).First(&user)
 
 	if user.ID == 0 {
-		c.JSON(401, gin.H{"error": "invalid credentials"})
+		c.JSON(401, gin.H{"error": "Invalid credentials"})
 		return
 	}
 
 	token, _ := utils.GenerateToken(user.ID)
 
-	c.JSON(200, gin.H{
-		"token": token,
-	})
+	c.JSON(200, gin.H{"token": token})
 }

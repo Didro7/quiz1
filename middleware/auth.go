@@ -12,15 +12,14 @@ var secretKey = []byte("secret123")
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 
-		authHeader := c.GetHeader("Authorization")
-
-		if authHeader == "" {
+		auth := c.GetHeader("Authorization")
+		if auth == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "No token"})
 			c.Abort()
 			return
 		}
 
-		tokenString := strings.Split(authHeader, " ")[1]
+		tokenString := strings.Split(auth, " ")[1]
 
 		token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
 			return secretKey, nil

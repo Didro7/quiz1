@@ -1,10 +1,9 @@
 package handlers
 
 import (
+	"github.com/gin-gonic/gin"
 	"quiz/config"
 	"quiz/models"
-
-	"github.com/gin-gonic/gin"
 )
 
 func CreateQuiz(c *gin.Context) {
