@@ -1,9 +1,10 @@
 package routes
 
 import (
-	"github.com/gin-gonic/gin"
 	"quiz/handlers"
 	"quiz/middleware"
+
+	"github.com/gin-gonic/gin"
 )
 
 func SetupRoutes(r *gin.Engine) {
@@ -23,4 +24,6 @@ func SetupRoutes(r *gin.Engine) {
 
 	auth.POST("/submit", handlers.SubmitQuiz)
 	auth.GET("/results/:userId", handlers.GetResults)
+
+	auth.GET("/quote", handlers.GetQuoteHandler)
 }
