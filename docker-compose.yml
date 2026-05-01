@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    container_name: quiz-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: quizdatabase
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: quiz-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+  quote-service:
+    build: ./quote-service
+    ports:
+      - "8082:8082"
