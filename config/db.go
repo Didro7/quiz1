@@ -2,6 +2,7 @@ package config
 
 import (
 	"log"
+	"quiz/models"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -18,4 +19,13 @@ func ConnectDB() {
 	}
 
 	DB = db
+
+	// 🔥 ВАЖНО: создаём таблицы
+	err = DB.AutoMigrate(
+		&models.User{},
+		&models.Quiz{},
+		&models.Question{},
+		&models.Answer{},
+		&models.Result{},
+	)
 }
